@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="welcome">
+    <h1>Hello, {{ session.get('user_name') }}!</h1>
+    <p>Here is your personal financial overview.</p>
+</div>
+
+<div class="summary-cards">
+
+    <div class="card">
+        <h3>Total Income</h3>
+        <h2>₹{{ "%.2f"|format(income) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Expenses</h3>
+        <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Available Balance</h3>
+        <h2>₹{{ "%.2f"|format(balance) }}</h2>
+    </div>
+
+</div>
+
+<h2>Recent Transactions</h2>
+
+<div class="table-container">
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+
+    {% for item in recent %}
+    <tr>
+        <td>{{ item.title }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.expense_type }}</td>
+        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+        <td>{{ item.expense_date }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="5">No transactions yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<a href="{{ url_for('expenses') }}" class="btn">Add Transaction</a>
+
+{% endblock %}

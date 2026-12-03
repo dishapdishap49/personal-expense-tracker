@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Manage Transactions</h1>
+<p>Add and track your daily income and expenses.</p>
+
+<div class="expense-container">
+    <h2>Add New Transaction</h2>
+
+    <form method="POST">
+        <label>Transaction Title</label>
+        <input type="text" name="title" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Education</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Salary</option>
+            <option>Other</option>
+        </select>
+
+        <label>Amount (₹)</label>
+        <input type="number" name="amount" min="0.01" step="0.01" required>
+
+        <label>Type</label>
+        <select name="expense_type">
+            <option value="Expense">Expense</option>
+            <option value="Income">Income</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" name="expense_date" value="{{ today }}" required>
+
+        <button type="submit">Save Transaction</button>
+    </form>
+</div>
+
+<h2>All Transactions</h2>
+
+<div class="table-container">
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in records %}
+    <tr>
+        <td>{{ item.title }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.expense_type }}</td>
+        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+        <td>{{ item.expense_date }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('delete_expense', expense_id=item.id) }}">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="6">No transactions found.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}
